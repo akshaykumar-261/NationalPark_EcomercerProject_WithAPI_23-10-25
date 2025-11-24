@@ -1,0 +1,68 @@
+﻿@model NationalPark_WithAPI_GUI.Models.ViewModel.TrailVM
+@{
+    var title = Model.Trail.Id != 0 ? "Edit National Park Detail":"Add New National Park Detail";
+    var update = Model.Trail.Id != 0 ? "Update" : "Save";
+}
+<div class="row">
+    <div class="">
+        <h2 class="text-warning text-center"><b><u>@title</u></b></h2>
+    </div>
+</div>
+<div class="container border rounded row p-2 m-2 ">
+    <div class="col-6">
+    <form method="post">
+        @if(Model.Trail.Id != 0)
+        {
+            <input type="hidden" asp-for="@Model.Trail.Id" />
+        }
+            <div class="form-group">
+                <label asp-for="Trail.NationalParkId"></label>
+                <select asp-for="Trail.NationalParkId" class="form-control" asp-items="@Model.NationalParkList">
+                    <option value="">-- Select National Park --</option>
+                </select>
+                <span asp-validation-for="Trail.NationalParkId" class="text-danger"></span>
+            </div>
+            @* 1st Input Box *@
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group row p-2 m-2">
+                <label asp-for="Trail.Name"><b>Name:</b></label>
+                <input asp-for="Trail.Name" class="form-control" />
+                <span asp-validation-for="Trail.Name" class="text-danger"></span>
+            </div>
+            @* 2nd Input Box *@
+            <div class="form-group row p-2 m-2">
+                <label asp-for="Trail.Distance"><b>Distance</b></label>
+                <input asp-for="Trail.Distance" class="form-control" />
+                <span asp-validation-for="Trail.Distance" class="text-danger"></span>
+            </div>
+           
+            <div class="form-group row p-2 m-2">
+                <label asp-for="Trail.Elevation"><b>Elevation</b></label>
+                <input asp-for="Trail.Elevation" class="form-control" />
+                <span asp-validation-for="Trail.Elevation" class="text-danger"></span>
+            </div>
+            <!-- ✅ Difficulty Dropdown -->
+            <div class="form-group">
+                <label asp-for="Trail.Difficulty"></label>
+                <select asp-for="Trail.Difficulty" class="form-control"
+                asp-items="Html.GetEnumSelectList<NationalPark_WithAPI_GUI.Models.Trail.DifficultType>()">
+                    <option value="">-- Select Difficulty --</option>
+                </select>
+                <span asp-validation-for="Trail.Difficulty" class="text-danger"></span>
+            </div>
+
+            <!-- ✅ National Park Dropdown -->
+            
+
+            <div class="form-group row p-2 m-2">
+                <div class="col-4">
+                    <button type="submit" class="btn btn-outline-warning">@update</button>
+                </div>
+                <div class="col-8">
+                    <a asp-action="Index" class="btn btn-outline-info">Back To list</a>
+                </div>
+            </div> 
+    </form>
+    </div>
+    </div>
+

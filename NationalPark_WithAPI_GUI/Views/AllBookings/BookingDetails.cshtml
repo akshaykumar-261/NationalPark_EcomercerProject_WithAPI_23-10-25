@@ -1,0 +1,61 @@
+﻿@model NationalPark_EcomercerProject_WithAPI_23_10_25.Model.Booking
+@{
+    ViewData["Title"] = "Booking Details";
+    var park = ViewBag.Park as NationalPark_EcomercerProject_WithAPI_23_10_25.Model.NationalPark;
+}
+
+<h2 class="text-center text-primary mb-4"><b>📋 Booking Details</b></h2>
+
+<div class="card shadow-lg border-0 p-4">
+    <div class="row">
+        <!-- 👤 Visitor Info -->
+        <div class="col-md-6">
+            <h4 class="text-success">👤 Visitor Information</h4>
+            <p><b>Name:</b> @Model.Name</p>
+            <p><b>Email:</b> @Model.Email</p>
+            <p><b>Phone:</b> @Model.Phone</p>
+            <p><b>Address:</b> @Model.Address</p>
+        </div>
+
+        <!-- 🏞️ Visit Details -->
+        <div class="col-md-6">
+            <h4 class="text-info">🏞️ Visit Details</h4>
+            <p><b>National Park:</b> @park?.Name</p>
+            <p><b>Visit Date:</b> @Model.VisitDate.ToString("dd MMM yyyy")</p>
+            <p><b>Adults:</b> @Model.Adults</p>
+            <p><b>Children:</b> @Model.Children</p>
+            <p><b>Total Persons:</b> @(Model.Adults + Model.Children)</p>
+            <p>
+                <b>Payment Status:</b>
+                @if (Model.IsPaid)
+                {
+                    <span class="badge bg-success">Paid</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Unpaid</span>
+                }
+            </p>
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- 🖼️ Park Image -->
+    <div class="text-center">
+        @if (park?.Picture != null)
+        {
+            var base64 = Convert.ToBase64String(park.Picture);
+            var imgSrc = $"data:image/jpg;base64,{base64}";
+            <img src="@imgSrc" class="img-fluid rounded shadow-sm" style="max-height:400px;" alt="@park?.Name" />
+        }
+        else
+        {
+            <img src="~/images/noimage.jpg" class="img-fluid rounded shadow-sm" style="max-height:400px;" alt="No Image" />
+        }
+    </div>
+
+    <div class="text-center mt-4">
+        <a asp-action="AllBookings" asp-controller="AllBookings" class="btn btn-secondary px-4">← Back to All Bookings</a>
+    </div>
+</div>

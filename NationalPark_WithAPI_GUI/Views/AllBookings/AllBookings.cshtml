@@ -1,0 +1,59 @@
+﻿@model IEnumerable<NationalPark_EcomercerProject_WithAPI_23_10_25.Model.Booking>
+
+@{
+    ViewData["Title"] = "All Bookings";
+}
+
+<h2 class="text-center text-primary"><b>📅 All Bookings - @ViewBag.SelectedMonth / @ViewBag.SelectedYear</b></h2>
+<hr />
+
+<div class="mb-3">
+    <p><b>Total Bookings:</b> @ViewBag.TotalBookings</p>
+    <p><b>Total Revenue:</b> ₹@ViewBag.TotalRevenue</p>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Visit Date</th>
+            <th>Adults</th>
+            <th>Children</th>
+            <th>Paid</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var booking in Model)
+        {
+            <tr>
+                <td>@booking.Id</td>
+                <td>@booking.Name</td>
+                <td>@booking.Email</td>
+                <td>@booking.VisitDate.ToString("dd MMM yyyy")</td>
+                <td>@booking.Adults</td>
+                <td>@booking.Children</td>
+                <td>
+                    @if (booking.IsPaid)
+                    {
+                        <span class="badge bg-success">Paid</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Unpaid</span>
+                    }
+                </td>
+                <td>
+@*                     <a asp-action="Details" asp-route-id="@booking.Id" class="btn btn-primary btn-sm">View Details</a>
+ *@      
+      <a asp-action="BookingDetails" asp-controller="AllBookings" asp-route-id="@booking.Id" class="btn btn-primary btn-sm">
+                        View Details
+                    </a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

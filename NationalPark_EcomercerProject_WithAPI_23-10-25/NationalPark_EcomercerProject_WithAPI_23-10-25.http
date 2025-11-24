@@ -1,0 +1,6 @@
+@NationalPark_EcomercerProject_WithAPI_23_10_25_HostAddress = http://localhost:5020
+
+GET {{NationalPark_EcomercerProject_WithAPI_23_10_25_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

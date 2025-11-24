@@ -1,0 +1,95 @@
+﻿@model NationalPark_WithAPI_GUI.Models.ViewModel.BookingVM
+
+<h2 class="text-center text-danger"><b><u>Book Your Visit</u></b></h2>
+<hr />
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Booking Limit Exceeded',
+            text: '@TempData["Error"]',
+            confirmButtonColor: '#d33'
+        });
+    </script>
+}
+
+@if (TempData["BookingFull"] != null)
+{
+    <div class="alert alert-danger text-center fw-bold">
+        @TempData["BookingFull"]
+    </div>
+}
+else if (TempData["AvailableSlots"] != null)
+{
+    <div class="alert alert-success text-center fw-bold">
+        @TempData["AvailableSlots"]
+    </div>
+}
+
+<form asp-action="Create" method="post" id="bookingForm">
+    <div class="row">
+        <div class="form-group col-5">
+            <label asp-for="Booking.Name"></label>
+            <input asp-for="Booking.Name" class="form-control" />
+        </div>
+
+        <div class="form-group col-5">
+            <label asp-for="Booking.Email"></label>
+            <input asp-for="Booking.Email" class="form-control" />
+        </div>
+
+        <div class="form-group col-5">
+            <label asp-for="Booking.Phone"></label>
+            <input asp-for="Booking.Phone" class="form-control" />
+        </div>
+
+        <div class="form-group col-5">
+            <label asp-for="Booking.Address"></label>
+            <input asp-for="Booking.Address" class="form-control" />
+        </div>
+
+        <div class="form-group col-5">
+            <label asp-for="Booking.Adults"></label>
+            <input asp-for="Booking.Adults" type="number" class="form-control" />
+        </div>
+
+        <div class="form-group col-5">
+            <label asp-for="Booking.Children"></label>
+            <input asp-for="Booking.Children" type="number" class="form-control" />
+        </div>
+
+        <div class="form-group col-5">
+            <label asp-for="Booking.VisitDate"></label>
+            <input asp-for="Booking.VisitDate" type="date" class="form-control"
+                   onchange="checkAvailability(this.value)"
+                   min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" />
+        </div>
+
+        <div class="form-group col-5">
+            <label>National Park</label>
+            <select asp-for="Booking.NationalParkId" class="form-control"
+                    asp-items="@(new SelectList(Model.NationalParkList, "Id", "Name"))">
+                <option value="">-- Select Park --</option>
+            </select>
+        </div>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-success" id="submitBtn">Save Booking</button>
+</form>
+
+<script>
+    // 🔍 Ajax call to check booking availability by date
+    function checkAvailability(date) {
+        if (!date) return;
+
+        fetch(`/Booking/Create?selectedDate=${date}`)
+            .then(response => response.text())
+            .then(html => {
+                document.body.innerHTML = html;
+            });
+            </script>
+           
